@@ -45,7 +45,7 @@ export class UI {
         <button class="icon-btn" data-act="mute" title="Mute (M)">${isMuted() ? '✕' : '♪'}</button>`;
     }
     const node = g.current ? g.nodeById(g.current) : null;
-    const room = node ? `Room ${node.row + 1} / 9 · ${ROOM_INFO[node.type].name}` : 'The climb begins';
+    const room = node ? `Floor ${node.row + 1} / 9 · ${ROOM_INFO[node.type].name}` : 'The climb begins';
     const relics = g.relics.map((id) => {
       const r = RELIC_BY_ID[id];
       return `<div class="relic-chip" title="${r.name} — ${r.text}">${icon(r.icon)}</div>`;
@@ -116,8 +116,8 @@ export class UI {
         const next = g.nodeById(nextId);
         const lit = n.done && (next.done || g.current === nextId);
         links += `<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%"
-          stroke="${lit ? '#ffb03a' : '#2a5a5e'}" stroke-width="${lit ? 4 : 3}"
-          stroke-dasharray="${lit ? '0' : '7 7'}" opacity="${lit ? 0.95 : 0.65}"/>`;
+          stroke="${lit ? '#ffb03a' : '#4d8a90'}" stroke-width="${lit ? 4 : 3}"
+          stroke-dasharray="${lit ? '0' : '7 7'}" opacity="${lit ? 0.95 : 0.9}"/>`;
       }
     }
     const nodes = g.map.map((n) => {

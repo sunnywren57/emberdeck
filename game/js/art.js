@@ -116,7 +116,7 @@ export function backdropSVG() {
     <rect width="1280" height="720" fill="url(#sky)"/>
     <circle cx="640" cy="210" r="168" fill="none" stroke="#f5b83d" stroke-width="7" opacity=".2"/>
     <circle cx="640" cy="210" r="140" fill="#0a2029" opacity=".75"/>
-    <path d="M640 210 V108 M640 210 L724 252" stroke="#f5b83d" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    <path d="M640 210 V108 M640 210 L724 252" stroke="#f5b83d" stroke-width="10" stroke-linecap="round" opacity=".32"/>
     <circle cx="640" cy="210" r="13" fill="#f5b83d" opacity=".7"/>
     ${gears}${windows}
     <path d="M0 560 L1280 500 V720 H0Z" fill="#0a1d24"/>
@@ -188,7 +188,8 @@ const BODIES = {
     <circle cx="110" cy="60" r="11" fill="#e5484d"/><circle cx="72" cy="66" r="8" fill="#7dd3c8"/><circle cx="148" cy="66" r="8" fill="#7dd3c8"/>
     <path d="M64 168 q46 26 92 0 l-6 44 q-40 20-80 0z" fill="${d}"/>
     <circle cx="110" cy="196" r="19" fill="#ffd98a"/>
-    <path d="M188 120 L214 44 l14 6 -22 84z" fill="#cfd8dc"/>`,
+    <path d="M170 138 L198 58 l14 6 -24 82z" fill="#cfd8dc"/>
+    <circle cx="176" cy="142" r="11" fill="${d}"/>`,
 };
 
 export function enemySVG(def, uid) {
