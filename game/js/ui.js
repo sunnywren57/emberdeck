@@ -93,10 +93,10 @@ export class UI {
         the crown of coals from the Ember King.</p>
       <button class="big-btn" data-act="start">▶ &nbsp;CLIMB THE TOWER</button>
       <div class="howto">
-        <div class="tip panel"><b>🂡 Play cards</b>Click a card, then a glowing enemy. Keys 1–7 pick a card, A/S/D aim, Space ends your turn.</div>
-        <div class="tip panel"><b>👁 Read intents</b>Every spirit telegraphs its next move. Block the big hits, burn the rest.</div>
-        <div class="tip panel"><b>🗺 Choose your road</b>15 rooms branch upward — elites guard relics, rests heal or upgrade, shops sell power.</div>
-        <div class="tip panel"><b>🔥 Combine statuses</b>Burn ticks, Frost weakens attacks, Vulnerable amplifies damage. Stack them.</div>
+        <div class="tip panel"><b>${icon('deck')}Play cards</b>Click a card, then a glowing enemy. Keys 1–7 pick a card, A/S/D aim, Space ends your turn.</div>
+        <div class="tip panel"><b>${icon('eye')}Read intents</b>Every spirit telegraphs its next move. Block the big hits, burn the rest.</div>
+        <div class="tip panel"><b>${icon('tower')}Choose your road</b>15 rooms branch upward — elites guard relics, rests heal or upgrade, shops sell power.</div>
+        <div class="tip panel"><b>${icon('flame')}Combine statuses</b>Burn ticks, Frost weakens attacks, Vulnerable amplifies damage. Stack them.</div>
       </div>
     </div>`;
   }
@@ -105,7 +105,7 @@ export class UI {
     const g = this.game;
     const open = new Set(g.reachable().map((n) => n.id));
     const pos = (n) => {
-      const y = 93 - n.row * 10.9;
+      const y = 94 - n.row * 10.35;
       const x = n.cols === 1 ? 50 : 26 + n.col * 48;
       return { x, y };
     };
@@ -152,10 +152,10 @@ export class UI {
 
   statusChips(enemy) {
     const chips = [];
-    if (enemy.burn) chips.push(`<span class="status-chip burn">🔥 Burn ${enemy.burn}</span>`);
-    if (enemy.frost) chips.push(`<span class="status-chip frost">❄ Frost ${enemy.frost}</span>`);
-    if (enemy.vuln) chips.push(`<span class="status-chip vuln">◎ Vulnerable ${enemy.vuln}</span>`);
-    if (enemy.str) chips.push(`<span class="status-chip str">▲ Strength ${enemy.str}</span>`);
+    if (enemy.burn) chips.push(`<span class="status-chip burn">${icon('flame')} Burn ${enemy.burn}</span>`);
+    if (enemy.frost) chips.push(`<span class="status-chip frost">${icon('frost')} Frost ${enemy.frost}</span>`);
+    if (enemy.vuln) chips.push(`<span class="status-chip vuln">${icon('curse')} Vulnerable ${enemy.vuln}</span>`);
+    if (enemy.str) chips.push(`<span class="status-chip str">${icon('buff')} Strength ${enemy.str}</span>`);
     return chips.join('');
   }
 
@@ -173,8 +173,8 @@ export class UI {
       perpetualMotion: 'Perpetual Motion', heartOfWinter: 'Heart of Winter', livingFlame: 'Living Flame',
     };
     const heroChips = [
-      c.str ? `<span class="status-chip str">▲ Strength ${c.str}</span>` : '',
-      ...Object.entries(c.powers).map(([k, v]) => `<span class="status-chip power">✦ ${powerNames[k] || k} ${v}</span>`),
+      c.str ? `<span class="status-chip str">${icon('buff')} Strength ${c.str}</span>` : '',
+      ...Object.entries(c.powers).map(([k, v]) => `<span class="status-chip power">${icon('gem')} ${powerNames[k] || k} ${v}</span>`),
     ].join('');
 
     const enemies = c.enemies.map((enemy) => {
@@ -375,7 +375,7 @@ export class UI {
           <p><b style="color:#ffd98a">Goal.</b> Climb 15 rooms and defeat the Ember King. If your HP reaches 0, the run ends.</p>
           <p><b style="color:#ffd98a">Your turn.</b> You have 3 Energy and draw 5 cards. Click a card to play it; attacks then need a glowing target. Space or the END TURN orb passes play.</p>
           <p><b style="color:#ffd98a">Intents.</b> The badge above each spirit is its next move — attack damage, block, strength or a curse. Plan around it.</p>
-          <p><b style="color:#ffd98a">Statuses.</b> 🔥 Burn damages at the start of the enemy turn. ❄ Frost reduces its attack. ◎ Vulnerable makes it take 50% more card damage. ▲ Strength adds damage to every hit.</p>
+          <p><b style="color:#ffd98a">Statuses.</b> Burn damages at the start of the enemy turn. Frost reduces its attack. Vulnerable makes it take 50% more card damage. Strength adds damage to every hit.</p>
           <p><b style="color:#ffd98a">Between fights.</b> Draft 1 of 3 cards, spend gold in shops, rest to heal or upgrade, and collect 9 possible relics and potions.</p>
           <p><b style="color:#ffd98a">Keys.</b> 1–7 card · A/S/D aim · Space/E end turn · V deck · Esc pause · M mute.</p>
         </div>
@@ -589,9 +589,9 @@ export class UI {
         } else if (ev.kind === 'heroDmg') {
           spawn('[data-hero]', ev.amount > 0 ? `-${ev.amount}` : 'BLOCKED', ev.amount > 0 ? '#ff8f8f' : '#a7e8e0', 32);
           if (ev.amount > 0) sfx.hurt(); else sfx.block();
-        } else if (ev.kind === 'block') { spawn('[data-hero]', `🛡 +${ev.amount}`, '#a7e8e0', 27); sfx.block(); }
-        else if (ev.kind === 'heal' && ev.amount > 0) spawn('[data-hero]', `♥ +${ev.amount}`, '#86efac', 28);
-        else if (ev.kind === 'energy') spawn('[data-hero]', `⚡ +${ev.amount}`, '#ffd98a', 27);
+        } else if (ev.kind === 'block') { spawn('[data-hero]', `Block +${ev.amount}`, '#a7e8e0', 27); sfx.block(); }
+        else if (ev.kind === 'heal' && ev.amount > 0) spawn('[data-hero]', `+${ev.amount} HP`, '#86efac', 28);
+        else if (ev.kind === 'energy') spawn('[data-hero]', `+${ev.amount} Energy`, '#ffd98a', 27);
         else if (ev.kind === 'gold') { spawn('[data-hero]', `+${ev.amount} gold`, '#ffd98a', 25); sfx.coin(); }
         else if (ev.kind === 'status') spawn(ev.target === 'hero' ? '[data-hero]' : `[data-enemy="${ev.target}"]`, ev.label, '#ffe9b8', 21);
         else if (ev.kind === 'power') { spawn('[data-hero]', `✦ ${ev.label}`, '#d8b4fe', 25); sfx.power(); }

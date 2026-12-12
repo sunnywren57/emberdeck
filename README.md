@@ -12,8 +12,8 @@ Ember King on the roof.
 ## How to play
 
 Open `game/index.html` in a desktop browser (or serve `game/` with any static
-server). No build step, no network requests, no libraries — plain DOM, SVG and
-WebAudio.
+server). No build step, no network requests, no libraries — plain DOM,
+richly painted local art atlases and WebAudio.
 
 - **Click a card**, then click a glowing enemy to aim it. Cards that need no
   target play at once.
@@ -27,7 +27,8 @@ WebAudio.
 ## What is inside
 
 - **54 cards** across attacks, skills and powers in three rarities, each with
-  its own drawn icon; rewards offer 1 of 3, rests can upgrade a card forever.
+  its own detailed painted illustration; rewards offer 1 of 3, rests can
+  upgrade a card forever.
 - **15 rooms** on a branching tower map: battles, elites, a shop, rests,
   events, treasure, and the Ember King.
 - **9 relics** and **3 potion slots** that bend the rules of a run.
@@ -35,8 +36,10 @@ WebAudio.
   status effects (Burn, Frost, Vulnerable, Strength), gold, and run stats
   on the victory and defeat screens.
 - A synthesized WebAudio soundscape — card whooshes, hits, coins and a low
-  tower hum — with no audio files, and drifting embers over a clock-tower
-  backdrop drawn entirely in SVG.
+  tower hum — with no audio files, and drifting embers over a cinematic
+  painted clock-tower backdrop. Wren, all eight ember spirits, the Ember
+  King, every card, relic, room marker and interface icon use detailed
+  shaded fantasy illustrations from local WebP atlases.
 
 ## Screenshots
 
@@ -50,7 +53,8 @@ WebAudio.
 - `game/js/data.js` — the 54 cards, enemies, relics, potions and events
 - `game/js/engine.js` — run state, the map, combat and rewards (pure logic)
 - `game/js/ui.js` — every screen, the fanned hand, damage numbers
-- `game/js/art.js` — all SVG art: icons, the alchemist, the ember spirits
+- `game/js/art.js` — painted atlas mapping for portraits, cards and icons
+- `game/assets/` — character, icon and clock-tower backdrop paintings
 - `game/js/audio.js` — synthesized sound effects and ambience
 - `game/js/main.js` — boot, keyboard, seeded screenshot scenes
 
