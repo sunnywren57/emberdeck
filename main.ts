@@ -1,6 +1,8 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
+// EMBERDECK entrypoint (Node 22, standard library only). The game itself is
+// the game/ folder beside this file: a roguelike deckbuilder of 54 cards,
+// 15 rooms, 9 relics and 1 Ember King, plain static files a desktop browser
+// loads offline with no library and no network request. This program hands
+// it in: it copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
 // judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
 // plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
