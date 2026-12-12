@@ -1,4 +1,4 @@
-// EMBERDECK painted art atlases. Every character, card illustration,
+// EMBERDECK painted art. Dynamic character sprites plus card illustration,
 // relic, room marker and interface icon is a cell from one of the richly
 // shaded fantasy paintings in game/assets; no flat placeholder shapes.
 
@@ -48,30 +48,27 @@ export function backdropSVG() {
   return `<img class="painted-backdrop" src="assets/backdrop.webp" alt="" aria-hidden="true">`;
 }
 
-const CHARACTER_CELLS = {
-  hero: 0,
-  imp: 1,
-  hound: 2,
-  wraith: 3,
-  golem: 4,
-  serpent: 5,
-  ringer: 6,
-  knight: 7,
-  moth: 8,
-  king: 9,
+// Dynamic full-body character sprites: every fighter is caught mid-action
+// (lunging, swooping, swinging, striking) as a transparent painted figure
+// standing in the scene — no portrait frames, no stiff cutouts.
+const CHARACTER_SPRITES = {
+  hero: 'hero', imp: 'imp', hound: 'hound', wraith: 'wraith',
+  golem: 'golem', serpent: 'serpent', ringer: 'ringer',
+  knight: 'knight', moth: 'moth', king: 'king',
 };
 
-function characterPortrait(cell, label, cls = '') {
-  const position = atlasPosition(cell, 5, 2);
-  return `<div class="painted-portrait ${cls}" role="img" aria-label="${label}"
-    style="background-image:url('assets/characters.webp');background-position:${position}"></div>`;
+function characterSprite(body, label, cls = '') {
+  const sprite = CHARACTER_SPRITES[body] || 'imp';
+  return `<div class="sprite-wrap ${cls}">
+    <div class="ground-shadow" aria-hidden="true"></div>
+    <img class="char-sprite" src="assets/sprites/${sprite}.webp" alt="${label}" draggable="false">
+  </div>`;
 }
 
 export function heroSVG() {
-  return characterPortrait(CHARACTER_CELLS.hero, 'Wren the Alchemist', 'hero-portrait');
+  return characterSprite('hero', 'Wren the Alchemist', 'hero-sprite');
 }
 
 export function enemySVG(def, uid) {
-  const cell = CHARACTER_CELLS[def.body] ?? CHARACTER_CELLS.imp;
-  return characterPortrait(cell, def.name, `enemy-portrait enemy-${def.body}`);
+  return characterSprite(def.body, def.name, `enemy-sprite enemy-${def.body}`);
 }

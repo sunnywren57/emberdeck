@@ -28,12 +28,44 @@ body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #f3
   flex: none; border-radius: 22%; background-repeat: no-repeat;
   background-size: 700% 600%; box-shadow: inset 0 0 0 1px rgba(255,217,138,.28), 0 3px 9px rgba(0,0,0,.42);
 }
-.painted-portrait {
-  width: 100%; height: 100%; background-repeat: no-repeat; background-size: 500% 200%;
-  border: 2px solid rgba(245,184,61,.72);
-  border-radius: 46% 46% 18px 18px / 24% 24% 18px 18px;
-  box-shadow: 0 20px 38px rgba(0,0,0,.62), 0 0 0 5px rgba(5,18,24,.42), inset 0 0 42px rgba(0,0,0,.34);
+/* Dynamic character sprites: frameless painted figures standing in the
+   scene, swaying with idle life — weight shift, lean and breath. */
+.sprite-wrap { position: relative; width: 100%; height: 100%; }
+.sprite-wrap::before {
+  content: ""; position: absolute; inset: 6% -8% 0;
+  background: radial-gradient(ellipse at 50% 62%, rgba(255,166,66,.20) 0%, rgba(255,120,40,.08) 45%, transparent 72%);
+  pointer-events: none;
 }
+.ground-shadow {
+  position: absolute; left: 50%; bottom: 2px; width: 72%; height: 26px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.66) 0%, rgba(0,0,0,.34) 55%, transparent 75%);
+  border-radius: 50%;
+}
+.char-sprite {
+  position: relative; width: 100%; height: 100%;
+  object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)) saturate(1.06);
+  transform-origin: 50% 92%;
+  animation: sway 3.4s ease-in-out infinite;
+  user-select: none; pointer-events: none;
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0) scale(1); }
+  30% { transform: rotate(1.2deg) translateY(-5px) scale(1.012); }
+  55% { transform: rotate(1.8deg) translateY(-2px) scale(1.006); }
+  78% { transform: rotate(-0.6deg) translateY(-6px) scale(1.014); }
+}
+.hero-sprite .char-sprite { animation-duration: 2.9s; }
+.enemy-imp .char-sprite { animation-duration: 2.2s; animation-delay: -.7s; }
+.enemy-hound .char-sprite { animation-duration: 2.5s; animation-delay: -1.3s; }
+.enemy-wraith .char-sprite { animation-duration: 4.2s; animation-delay: -.4s; }
+.enemy-golem .char-sprite { animation-duration: 4.6s; animation-delay: -2s; }
+.enemy-serpent .char-sprite { animation-duration: 3.8s; animation-delay: -1.1s; }
+.enemy-ringer .char-sprite { animation-duration: 3.1s; animation-delay: -.9s; }
+.enemy-knight .char-sprite { animation-duration: 3.6s; animation-delay: -1.7s; }
+.enemy-moth .char-sprite { animation-duration: 2.4s; animation-delay: -.5s; }
+.enemy-king .char-sprite { animation-duration: 4.4s; animation-delay: -1.5s; }
 button { font-family: inherit; cursor: pointer; }
 
 /* ---------- top bar ---------- */
@@ -141,11 +173,11 @@ h1.title-logo {
 .hero-side { width: 27%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
 .enemy-side { flex: 1; display: flex; align-items: flex-end; justify-content: space-evenly; padding-right: 26px; }
 .fighter { position: relative; display: flex; flex-direction: column; align-items: center; }
-.fighter .body { width: 206px; height: 236px; animation: bob 3.2s ease-in-out infinite; }
-.fighter.hero .body { width: 196px; height: 230px; }
-.fighter.boss .body { width: 230px; height: 270px; }
+.fighter .body { width: 228px; height: 254px; animation: bob 3.2s ease-in-out infinite; }
+.fighter.hero .body { width: 218px; height: 248px; }
+.fighter.boss .body { width: 242px; height: 272px; }
 .intent .icon { width: 31px; height: 31px; border-radius: 50%; }
-.fighter.targetable .painted-portrait { border-color: #ffd98a; box-shadow: 0 20px 38px rgba(0,0,0,.62), 0 0 34px rgba(255,176,58,.9); }
+.fighter.targetable .char-sprite { filter: drop-shadow(0 0 26px rgba(255,176,58,.95)) saturate(1.15) brightness(1.08); }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .fighter.targetable { cursor: pointer; }
 .fighter.targetable .body { filter: drop-shadow(0 0 22px rgba(255,176,58,.85)); }
@@ -160,6 +192,7 @@ h1.title-logo {
   45% { transform: translateX(11px) rotate(2deg); } 70% { transform: translateX(-7px); }
 }
 .intent {
+  position: relative; z-index: 6;
   display: inline-flex; align-items: center; gap: 7px; padding: 5px 15px; margin-bottom: 2px;
   border-radius: 999px; font-size: 19px; font-weight: 900; letter-spacing: .5px;
   border: 2px solid; background: rgba(8,20,27,.92); box-shadow: 0 6px 18px rgba(0,0,0,.5);
